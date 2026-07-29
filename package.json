@@ -1,0 +1,25 @@
+{
+  "name": "care-pathway-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Care pathway scheduling engine — React + Tailwind frontend with an Express scheduling API.",
+  "type": "module",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm run dev --workspace client",
+    "start": "node server/index.js",
+    "build": "npm run build --workspace client",
+    "test": "node --test server/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
